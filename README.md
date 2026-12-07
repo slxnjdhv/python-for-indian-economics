@@ -49,6 +49,7 @@ data/        created when you run the labs: downloads are cached in data/raw/
 | B | Python Cheat-Sheet for Economists | [appB_python_cheatsheet.ipynb](labs/appB_python_cheatsheet.ipynb) |
 | C | Installing Python and Using Colab | [appC_installing_python.ipynb](labs/appC_installing_python.ipynb) |
 | D | Stata, SPSS, R, EViews and Excel → Python Translation Table | [appD_stata_r_translation.ipynb](labs/appD_stata_r_translation.ipynb) |
+| E | Solutions to Selected Exercises | [appE_selected_solutions.ipynb](labs/appE_selected_solutions.ipynb) |
 
 ## Run in Google Colab (no installation)
 
