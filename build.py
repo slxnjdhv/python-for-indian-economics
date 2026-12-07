@@ -75,11 +75,17 @@ def make_lab(nb: nbformat.NotebookNode, stem: str) -> nbformat.NotebookNode:
     return lab
 
 
-def build(path: Path) -> None:
+def build(path: Path, solutions: bool = False) -> None:
     nb = jupytext.read(path)
     # Run from the book root so `import indiadata` and data/raw/ resolve.
-    NotebookClient(nb, timeout=600, kernel_name="python3",
+    NotebookClient(nb, timeout=900, kernel_name="python3",
                    resources={"metadata": {"path": str(ROOT)}}).execute()
+    if solutions:                      # faculty solutions: private, no lab
+        out = OUT / "solutions"
+        out.mkdir(parents=True, exist_ok=True)
+        nbformat.write(nb, out / f"{path.stem}.ipynb")
+        print(f"built  notebooks/solutions/{path.stem}.ipynb")
+        return
     OUT.mkdir(exist_ok=True)
     LABS.mkdir(exist_ok=True)
     nbformat.write(nb, OUT / f"{path.stem}.ipynb")
@@ -88,9 +94,16 @@ def build(path: Path) -> None:
 
 
 if __name__ == "__main__":
-    prefix = sys.argv[1] if len(sys.argv) > 1 else ""
-    chapters = sorted(SRC.glob(f"{prefix}*.py"))
+    # python build.py [prefix]              -> chapters/ (book + public labs)
+    # python build.py --solutions [prefix]  -> solutions/ (faculty, private)
+    args = sys.argv[1:]
+    solutions = bool(args) and args[0] == "--solutions"
+    if solutions:
+        args = args[1:]
+    prefix = args[0] if args else ""
+    src = ROOT / "solutions" if solutions else SRC
+    chapters = sorted(src.glob(f"{prefix}*.py"))
     if not chapters:
-        sys.exit(f"No chapter matches '{prefix}'.")
+        sys.exit(f"No file in {src.name}/ matches '{prefix}'.")
     for ch in chapters:
-        build(ch)
+        build(ch, solutions=solutions)

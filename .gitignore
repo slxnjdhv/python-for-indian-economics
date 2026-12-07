@@ -20,3 +20,9 @@ data/
 
 # Online supplement drafts (prose; private until publication)
 supplement/
+
+# Publisher proposal files (private)
+proposal/
+
+# Faculty solutions manual (private)
+solutions/
