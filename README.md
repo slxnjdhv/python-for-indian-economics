@@ -100,5 +100,9 @@ labour_rates(p[p["age"] >= 15])                                # LFPR 60.1, WPR 
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Data belong to their original publishers.
-The book text is not part of this repository.
+- **Code** (`indiadata/`, `labs/`, `build.py`): MIT licence, see `LICENSE`.
+- **Book text** (`docs/Python_for_Indian_Economics_Students.pdf`): © 2026 Sulaxan Jadhav,
+  [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/), see `LICENSE-BOOK.md`.
+- **Data** belong to their original publishers (RBI, MoSPI and others).
+
+Read the book online: https://slxnjdhv.github.io/python-for-indian-economics/
